@@ -11,7 +11,7 @@ import { ToastService } from '../state/toast.service';
   standalone: true,
   imports: [DatePipe, FormsModule],
   template: `
-    <section class="p-6 md:p-8">
+    <section class="h-full overflow-hidden p-6 md:p-8">
       <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <h1 class="page-title">Veículos</h1>
@@ -29,26 +29,26 @@ import { ToastService } from '../state/toast.service';
         </div>
       </div>
 
-      <div class="mt-8 grid gap-4 xl:grid-cols-[1.45fr_0.75fr]">
-        <article class="soft-panel overflow-hidden">
-          <table class="min-w-full text-left text-sm">
-            <thead class="border-b border-slate-200 bg-slate-100/80 text-slate-600">
+      <div class="mt-8 grid h-[calc(100%-7.5rem)] min-h-0 gap-4 xl:grid-cols-[1.45fr_0.75fr]">
+        <article class="soft-panel min-h-0 overflow-auto">
+          <table class="min-w-full border-separate border-spacing-0 text-left text-sm">
+            <thead class="sticky top-0 z-10 text-slate-600">
               <tr>
-                <th class="px-4 py-3">Placa</th>
-                <th class="px-4 py-3">Modelo</th>
-                <th class="px-4 py-3">Ano</th>
-                <th class="px-4 py-3">Atualizado</th>
-                <th class="px-4 py-3 text-right">Ações</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3">Placa</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3">Modelo</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3">Ano</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3">Atualizado</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
             <tbody>
               @for (vehicle of filteredVehicles(); track vehicle.id) {
-                <tr class="border-b border-slate-100 bg-white">
-                  <td class="px-4 py-3 font-medium">{{ vehicle.license_plate }}</td>
-                  <td class="px-4 py-3">{{ vehicle.model?.brand?.name }} / {{ vehicle.model?.name }}</td>
-                  <td class="px-4 py-3">{{ vehicle.year }}</td>
-                  <td class="px-4 py-3">{{ vehicle.updated_at | date: 'short' }}</td>
-                  <td class="px-4 py-3">
+                <tr class="bg-white">
+                  <td class="border-b border-slate-100 px-4 py-3 font-medium">{{ vehicle.license_plate }}</td>
+                  <td class="border-b border-slate-100 px-4 py-3">{{ vehicle.model?.brand?.name }} / {{ vehicle.model?.name }}</td>
+                  <td class="border-b border-slate-100 px-4 py-3">{{ vehicle.year }}</td>
+                  <td class="border-b border-slate-100 px-4 py-3">{{ vehicle.updated_at | date: 'short' }}</td>
+                  <td class="border-b border-slate-100 px-4 py-3">
                     <div class="flex justify-end gap-2">
                       <button class="btn" type="button" (click)="edit(vehicle)">Editar</button>
                       <button class="btn btn-danger" type="button" (click)="remove(vehicle)">Excluir</button>
@@ -64,7 +64,7 @@ import { ToastService } from '../state/toast.service';
           </table>
         </article>
 
-        <aside class="space-y-4">
+        <aside class="min-h-0 space-y-4 overflow-auto pr-1">
           <article class="soft-panel p-5">
             <div class="flex items-center justify-between">
               <h2 class="text-lg font-semibold">{{ editingId() ? 'Editar veículo' : 'Novo veículo' }}</h2>

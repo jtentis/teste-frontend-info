@@ -11,12 +11,12 @@ import { ToastService } from '../state/toast.service';
   standalone: true,
   imports: [FormsModule, JsonPipe],
   template: `
-    <section class="p-6 md:p-8">
+    <section class="h-full overflow-hidden p-6 md:p-8">
       <h1 class="page-title">Laboratório de requests</h1>
       <p class="mt-2 muted">Executor manual de requests autenticadas para qualquer rota do backend.</p>
 
-      <div class="mt-8 grid gap-4 xl:grid-cols-[420px_1fr]">
-        <aside class="soft-panel p-5">
+      <div class="mt-8 grid h-[calc(100%-6.5rem)] min-h-0 gap-4 xl:grid-cols-[420px_1fr]">
+        <aside class="soft-panel min-h-0 overflow-auto p-5">
           <div class="space-y-3">
             <select class="field" [ngModel]="method()" (ngModelChange)="method.set($event)">
               @for (item of methods; track item) {
@@ -40,7 +40,7 @@ import { ToastService } from '../state/toast.service';
           </div>
         </aside>
 
-        <article class="soft-panel p-5">
+        <article class="soft-panel min-h-0 overflow-auto p-5">
           <h2 class="text-lg font-semibold">Resposta</h2>
           @if (response()) {
             <div class="mt-4 space-y-3">

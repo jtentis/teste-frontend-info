@@ -10,7 +10,7 @@ import { ToastService } from '../state/toast.service';
   standalone: true,
   imports: [DatePipe],
   template: `
-    <section class="p-6 md:p-8">
+    <section class="h-full overflow-y-auto p-6 md:p-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 class="page-title">Visão geral</h1>

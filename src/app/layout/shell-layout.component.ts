@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ApiConfigService } from '../state/api-config.service';
 import { AuthStore } from '../state/auth.store';
@@ -18,10 +18,10 @@ type NavItem = {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive, RouterOutlet, ToastOutletComponent],
   template: `
-    <div class="min-h-screen p-4">
-      <div class="grid min-h-[calc(100vh-2rem)] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-        <aside class="panel flex flex-col justify-between p-5">
-          <div class="space-y-8">
+    <div class="h-screen overflow-hidden p-4">
+      <div class="grid h-[min(100%,1080px)] gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <aside class="panel flex h-full min-h-0 flex-col overflow-hidden p-5">
+          <div class="flex flex-1 flex-col gap-8">
             <div>
               <p class="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">
                 Validador do Backend
@@ -32,7 +32,7 @@ type NavItem = {
               </p>
             </div>
 
-            <nav class="space-y-2">
+            <nav class="min-h-0 space-y-2 overflow-y-auto pr-1">
               @for (item of navItems; track item.path) {
                 <a
                   [routerLink]="item.path"
@@ -45,22 +45,12 @@ type NavItem = {
               }
             </nav>
           </div>
-
-          <div class="soft-panel p-4 text-sm text-slate-600">
-            Endpoints esperados de debug:
-            <div class="mt-2 font-mono text-xs text-slate-500">
-              /debug/cache<br />
-              /debug/cache/clear<br />
-              /debug/audit<br />
-              /debug/events
-            </div>
-          </div>
         </aside>
 
-        <main class="panel overflow-hidden">
+        <main class="panel flex h-full min-h-0 flex-col overflow-hidden">
           <header class="border-b border-slate-200 bg-slate-50/80 px-6 py-4">
             <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-              <div>
+              <div class="flex min-h-12 flex-col justify-start pb-1">
                 <p class="text-sm font-medium text-slate-700">Usuário conectado</p>
                 <p class="text-sm text-slate-500">{{ authStore.displayName() }}</p>
               </div>
@@ -77,12 +67,14 @@ type NavItem = {
                     placeholder="http://localhost:3000"
                   />
                 </label>
-                <button class="btn h-[46px] self-end" type="button" (click)="authStore.logout()">Sair</button>
+                <button class="btn self-end px-5" type="button" (click)="authStore.logout()">Sair</button>
               </div>
             </div>
           </header>
 
-          <router-outlet />
+          <div class="min-h-0 flex-1 overflow-hidden">
+            <router-outlet />
+          </div>
         </main>
       </div>
 

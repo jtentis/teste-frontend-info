@@ -10,7 +10,7 @@ import { ToastService } from '../state/toast.service';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <section class="p-6 md:p-8">
+    <section class="h-full overflow-hidden p-6 md:p-8">
       <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <h1 class="page-title">Marcas</h1>
@@ -22,20 +22,20 @@ import { ToastService } from '../state/toast.service';
         </div>
       </div>
 
-      <div class="mt-8 grid gap-4 xl:grid-cols-[1fr_380px]">
-        <article class="soft-panel overflow-hidden">
-          <table class="min-w-full text-left text-sm">
-            <thead class="border-b border-slate-200 bg-slate-100/80 text-slate-600">
+      <div class="mt-8 grid h-[calc(100%-7.5rem)] min-h-0 gap-4 xl:grid-cols-[1fr_380px]">
+        <article class="soft-panel min-h-0 overflow-auto">
+          <table class="min-w-full border-separate border-spacing-0 text-left text-sm">
+            <thead class="sticky top-0 z-10 text-slate-600">
               <tr>
-                <th class="px-4 py-3">Nome</th>
-                <th class="px-4 py-3 text-right">Ações</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3">Nome</th>
+                <th class="border-b border-slate-200 bg-slate-100 px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
             <tbody>
               @for (brand of filteredBrands(); track brand.id) {
-                <tr class="border-b border-slate-100 bg-white">
-                  <td class="px-4 py-3 font-medium">{{ brand.name }}</td>
-                  <td class="px-4 py-3">
+                <tr class="bg-white">
+                  <td class="border-b border-slate-100 px-4 py-3 font-medium">{{ brand.name }}</td>
+                  <td class="border-b border-slate-100 px-4 py-3">
                     <div class="flex justify-end gap-2">
                       <button class="btn" type="button" (click)="edit(brand)">Editar</button>
                       <button class="btn btn-danger" type="button" (click)="remove(brand)">Excluir</button>
@@ -49,7 +49,7 @@ import { ToastService } from '../state/toast.service';
           </table>
         </article>
 
-        <aside class="soft-panel p-5">
+        <aside class="soft-panel min-h-0 overflow-auto p-5">
           <h2 class="text-lg font-semibold">{{ editingId() ? 'Editar marca' : 'Nova marca' }}</h2>
           <div class="mt-4 space-y-3">
             <input class="field" placeholder="Nome da marca" [ngModel]="name()" (ngModelChange)="name.set($event)" />

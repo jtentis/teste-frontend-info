@@ -80,6 +80,7 @@ select.field {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 12px;
+  min-height: 48px;
   padding: 0.75rem 0.9rem;
   background: white;
   color: var(--text);
@@ -95,6 +96,7 @@ select.field {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 48px;
   border-radius: 12px;
   border: 1px solid var(--line);
   padding: 0.7rem 1rem;
